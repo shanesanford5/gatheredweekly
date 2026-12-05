@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Gathered Weekly — a free Christian newspaper from Dover, New Hampshire. Local happenings, world news through the lens of Scripture, and what God is doing here and everywhere." />
+    <link rel="icon" href="data:," />
+    <title>Gathered Weekly — A Free Christian Newspaper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #FDFCF8;
+        --surface: #FFFFFF;
+        --surface-alt: #F5F1E6;
+        --text: #141210;
+        --dim: #6B645A;
+        --border: #D8D0BE;
+        --accent: #8B1E1E;
+        --gold: #A67C2E;
+        --radius: 4px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171410;
+          --surface: #211D18;
+          --surface-alt: #2A251E;
+          --text: #F2EDE3;
+          --dim: #A79E8F;
+          --border: #3D372E;
+          --accent: #E07070;
+          --gold: #D4A94E;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem 2.5rem; }
+      .display { font-family: "Playfair Display", Georgia, "Times New Roman", serif; }
+      button { min-height: 2.25rem; font-family: inherit; cursor: pointer; }
+      a { color: var(--accent); }
+
+      /* Masthead */
+      .masthead { text-align: center; padding-top: 1.25rem; }
+      .masthead .over { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.25em; color: var(--dim); margin: 0; }
+      .masthead h1 { font-family: "Playfair Display", Georgia, serif; font-weight: 900; font-size: clamp(2.4rem, 9vw, 3.4rem); line-height: 1; letter-spacing: -0.01em; margin: 0.35rem 0 0; }
+      .masthead .tagline { font-style: italic; color: var(--dim); margin: 0.5rem 0 0; font-size: 1rem; }
+      .issue-line {
+        border-top: 3px double var(--text); border-bottom: 1px solid var(--text);
+        margin-top: 0.85rem; padding: 0.45rem 0;
+        display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; align-items: center; justify-content: space-between;
+        font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+      }
+      .issue-line .free { font-weight: bold; color: var(--accent); }
+
+      /* Switchers & nav */
+      .switcher { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.85rem; }
+      .pill {
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        border-radius: 999px; padding: 0.45rem 0.95rem; font-size: 0.9rem; font-weight: 600;
+      }
+      .pill[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      .prev-note { text-align: center; font-size: 0.9rem; color: var(--dim); margin: 0.6rem 0 0; }
+      .prev-note button { background: none; border: none; color: var(--accent); font-weight: 600; text-decoration: underline; font-size: 0.9rem; padding: 0.25rem; }
+      nav.sections {
+        position: sticky; top: 0; z-index: 10; background: var(--bg);
+        margin: 0.85rem -1rem 0; padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      nav.sections .row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+      /* Article typography */
+      .kicker { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent); margin: 0; font-family: Georgia, serif; }
+      h2.head { font-family: "Playfair Display", Georgia, serif; font-size: 1.85rem; font-weight: 700; line-height: 1.2; margin: 0.3rem 0 0; }
+      h3.head { font-family: "Playfair Display", Georgia, serif; font-size: 1.45rem; font-weight: 700; line-height: 1.25; margin: 0; }
+      .byline { font-size: 0.875rem; color: var(--dim); margin: 0.3rem 0 0; font-family: Georgia, serif; }
+      article { margin-top: 2rem; }
+      article:first-child { margin-top: 1.25rem; }
+      article p, .body p { margin: 0.7rem 0 0; line-height: 1.65; }
+      .source { margin-top: 0.5rem; font-size: 0.875rem; font-style: italic; color: var(--dim); }
+      .passages { margin-top: 0.5rem; }
+      blockquote.pull {
+        border-left: 4px solid var(--accent); margin: 0.9rem 0 0; padding: 0.2rem 0 0.2rem 0.85rem; font-style: italic;
+      }
+      ul.plain { margin: 0.6rem 0 0; padding-left: 1.25rem; }
+      ul.plain li { margin-top: 0.45rem; }
+      .rule-note { font-style: italic; margin-top: 0.75rem; }
+
+      .verse-box { border: 2px solid var(--text); padding: 1.1rem 1rem; text-align: center; margin-top: 1.75rem; background: var(--surface); }
+      .verse-box .vlabel { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin: 0; }
+      .verse-box .vtext { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.25rem; line-height: 1.45; margin: 0.6rem 0 0; }
+      .verse-box .vref { margin: 0.6rem 0 0; font-size: 0.9rem; font-weight: 600; }
+
+      .in-this-issue { border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1rem; }
+      .in-this-issue ul { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+      .in-this-issue li { margin-top: 0.55rem; }
+      .about-publisher { border: 1px solid var(--border); background: var(--surface-alt); padding: 1rem 1.1rem; margin-top: 2rem; border-radius: var(--radius); }
+      .about-publisher h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; line-height: 1.25; margin: 0; }
+      .about-publisher p { margin: 0.5rem 0 0; font-size: 0.95rem; line-height: 1.6; }
+      .jump { background: none; border: none; color: var(--accent); font-weight: 600; text-decoration: underline; font-size: 1rem; padding: 0.2rem 0; }
+
+      .card { border: 1px solid var(--border); background: var(--surface); padding: 1rem; margin-top: 1rem; border-radius: var(--radius); }
+      .card h4 { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; margin: 0; }
+      .card p { margin: 0.35rem 0 0; font-size: 0.95rem; }
+      .grid2 { display: grid; gap: 0.6rem; }
+      @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } .card { margin-top: 0; } .grid2 { margin-top: 0.75rem; } }
+
+      .day-head { font-family: "Playfair Display", Georgia, serif; font-size: 1.25rem; font-weight: 700; margin: 1.6rem 0 0; }
+
+      /* Rate cards */
+      .rates { display: grid; gap: 0.75rem; margin-top: 1.25rem; }
+      @media (min-width: 720px) { .rates { grid-template-columns: repeat(3, 1fr); } }
+      .rate { border: 1px solid var(--border); background: var(--surface); padding: 1rem; border-radius: var(--radius); }
+      .rate.founding { border: 2px solid var(--gold); }
+      .rate.recurring { border: 2px solid var(--accent); }
+      .rate .tier { font-size: 0.72rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.14em; margin: 0; }
+      .rate.founding .tier { color: var(--gold); }
+      .rate.recurring .tier { color: var(--accent); }
+      .rate .price { font-family: "Playfair Display", Georgia, serif; font-size: 2.4rem; font-weight: 900; line-height: 1.1; margin: 0.25rem 0 0; }
+      .rate .price span { font-size: 1rem; font-weight: 700; }
+      .rate .desc { font-size: 0.9rem; margin: 0.4rem 0 0; }
+
+      .callout { border: 2px solid var(--text); background: var(--surface); padding: 1.1rem 1rem; margin-top: 2rem; }
+      .callout h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; margin: 0; }
+      .callout p { margin: 0.5rem 0 0; }
+      .callout .big-word { font-weight: 900; letter-spacing: 0.04em; }
+
+      .subscribe { border-top: 3px solid var(--text); margin-top: 2.75rem; padding-top: 1.25rem; }
+      .subscribe h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.6rem; font-weight: 900; margin: 0; line-height: 1.2; }
+      .subscribe p { margin: 0.5rem 0 0; }
+      .subscribe-btn { display: inline-block; margin-top: 1rem; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 0.75rem 1.5rem; border-radius: var(--radius); font-size: 1.05rem; line-height: 1.3; }
+      .subscribe-btn:hover { opacity: 0.9; }
+      @media (prefers-color-scheme: dark) { .subscribe-btn { color: #171410; } }
+
+      footer { border-top: 3px double var(--text); margin-top: 2.75rem; padding-top: 0.85rem; text-align: center; font-size: 0.875rem; color: var(--dim); }
+      footer .fname { font-family: "Playfair Display", Georgia, serif; font-size: 1rem; font-weight: 700; color: var(--text); margin: 0; }
+      footer p { margin: 0.25rem 0 0; }
+
+      .panel[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <p class="over">Dover, New Hampshire · The Seacoast</p>
+        <h1>Gathered Weekly</h1>
+        <p class="tagline">Local happenings. World news through the lens of Scripture. What God is doing — here, and everywhere.</p>
+        <div class="issue-line">
+          <span id="issueLabel">Vol. I · Issue #2</span>
+          <span class="free">Free to everyone — always</span>
+          <span id="issueDate">Friday, December 4, 2026</span>
+        </div>
+        <div class="switcher" role="group" aria-label="Choose an issue">
+          <button type="button" class="pill" id="btnIssue2" aria-pressed="true">Issue #2 — Current</button>
+          <button type="button" class="pill" id="btnIssue1" aria-pressed="false">Issue No. 1 — Previous</button>
+        </div>
+        <p class="prev-note" id="prevNote" hidden>
+          You are reading the previous issue, No. 1 — the inaugural issue.
+          <button type="button" id="backToCurrent">Back to Issue #2</button>
+        </p>
+      </header>
+
+      <nav class="sections" aria-label="Paper sections">
+        <div class="row" role="group" aria-label="Sections">
+          <button type="button" class="pill nav-btn" data-section="front" aria-pressed="true">Front Page</button>
+          <button type="button" class="pill nav-btn" data-section="local" aria-pressed="false">Local</button>
+          <button type="button" class="pill nav-btn" data-section="world" aria-pressed="false">World &amp; Prophecy</button>
+          <button type="button" class="pill nav-btn" data-section="moving" aria-pressed="false">God Is Moving</button>
+          <button type="button" class="pill nav-btn" data-section="events" aria-pressed="false">Events</button>
+          <button type="button" class="pill nav-btn" data-section="advertise" aria-pressed="false">Advertise</button>
+        </div>
+      </nav>
+
+      <main id="paper">
+        <!-- ================= ISSUE #2 · FRONT PAGE ================= -->
+        <section class="panel" data-issue="2" data-section="front">
+          <article>
+            <p class="kicker">From the publisher</p>
+            <h2 class="head">A letter from the publisher</h2>
+            <p class="byline">By Shane Sanford, Publisher · Dover, NH</p>
+            <div class="body">
+              <p>Hey family,</p>
+              <p>It's December, and the Seacoast is lighting up. Trees going up, choirs warming up, churches opening their doors wide — and if you've been waiting for a reason to walk back through a church door, this is your week. You don't need the right clothes. You don't need to have it all together. Just come.</p>
+              <p>This week I'm asking you to pray with me for our brothers and sisters in Nigeria and in the West Bank — people who gathered to worship and paid a price for it. We get to worship freely here. Let's not waste that freedom.</p>
+              <p>God kept me. He's keeping you too. See you at the Festival of Trees.</p>
+              <p>— Shane</p>
+            </div>
+          </article>
+
+          <article>
+            <p class="kicker">Front page</p>
+            <h2 class="head">Christmas comes to the Seacoast this weekend</h2>
+            <div class="body">
+              <p>The 17th annual <strong>Dover Festival of Trees</strong> opens <strong>Friday, Dec 4, 4:00–8:00 PM at the Rivermill at Dover Landing</strong> — free and open to the public, presented by the Greater Dover Chamber of Commerce. Thirty-five trees sponsored and decorated by local organizations, silent and live auctions, choir performances, free goodie bags, a children's scavenger hunt, refreshments, and a visit from Santa.</p>
+              <p>And on Christmas Eve, <strong>Grace Community Church of Rochester</strong> takes its service out of the sanctuary and into the <strong>Rochester Opera House</strong> — carols, candlelight, and the Christmas story, <strong>Thursday, Dec 24, at 3:00 PM and 5:00 PM</strong>. Everyone is welcome; bring family and friends.</p>
+            </div>
+            <p class="source">(Source: Seacoastonline, "Seacoast holiday events 2026," Nov 27, 2026; Great Bay Coffee News, Dover listings, Dec 1, 2026 — Grace Community Church times confirmed on the church's own site.)</p>
+          </article>
+
+          <aside class="verse-box" aria-label="Verse of the week">
+            <p class="vlabel">Verse of the Week</p>
+            <p class="vtext">"For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."</p>
+            <p class="vref">— Isaiah 9:6 (KJV)</p>
+          </aside>
+
+          <article>
+            <p class="kicker">Check the Book</p>
+            <h3 class="head">Is revival real? Check the numbers.</h3>
+            <div class="body">
+              <p>You've heard the word "revival" a lot this year. Here's what the surveys actually say — both sides of it.</p>
+              <p><strong>Barna Research (April 2025)</strong> reported that <strong>66% of US adults</strong> say they have made a personal commitment to Jesus that is still important to them, up from <strong>54% in 2021</strong> — with the sharpest gains among younger men (Gen Z men up 15 points since 2019, Millennial men up 19 since 2019).</p>
+              <p><strong>PRRI's CEO, writing in April 2026,</strong> pushes back, arguing national data show <strong>no broad rise in religiosity</strong>, citing PRRI's 2025 Census of American Religion on flat weekly attendance.</p>
+              <p>Both can be true at once: more people may say faith matters to them personally while weekly church attendance stays flat. A survey measures what people say; it is not proof of revival, and it is not proof revival isn't happening either.</p>
+              <p><strong>What the Book says:</strong> <em>"…And the Lord added to the church daily such as should be saved."</em> — Acts 2:47 (KJV). Growth is the Lord's work, counted one soul at a time — like the 99 in a Kentucky jail, or the 66 Iranians in Vienna. Don't take our word for it, and don't take a headline's word for it. Check the Book — and check the numbers.</p>
+            </div>
+            <p class="source">(Sources: Answered Faith, citing Barna Research and PRRI/Word&amp;Way, Nov 2026.)</p>
+          </article>
+
+          <section class="in-this-issue" aria-label="In this issue">
+            <h3 class="head" style="font-size:1.3rem;">In this issue</h3>
+            <p style="color:var(--dim); margin:0.3rem 0 0;">Verse of the Week · Local Happenings · God Is Moving · World &amp; Prophecy · Events from GatheredNow · Check the Book</p>
+            <ul>
+              <li><button type="button" class="jump" data-goto="local">Local →</button> Rock My Soul in Dover, Bethany's "Follow" showtimes, carols and cookies, and a pantry drive through Advent.</li>
+              <li><button type="button" class="jump" data-goto="world">World &amp; Prophecy →</button> West Bank church attacks, Israel's government on the brink, Russia and Iran's missiles, and a Gaza pilot deployment — facts first, Scripture second.</li>
+              <li><button type="button" class="jump" data-goto="moving">God Is Moving →</button> A prayer focus for Nigeria, 99 baptisms in a Kentucky jail, and Iranian converts in Vienna.</li>
+              <li><button type="button" class="jump" data-goto="events">Events →</button> The GatheredNow directory for Friday through Monday — the Festival of Trees, services, studies, and more.</li>
+            </ul>
+          </section>
+
+          <section class="about-publisher" aria-label="About the Publisher">
+            <h3>About the Publisher</h3>
+            <p>Shane Sanford is a Stage 4 cancer survivor, public speaker, and digital creator from Dover, New Hampshire. He has shared his story on the radio and speaks to churches and groups about faith, hope, and perseverance. He is the founder of KEPT — "Blessed. Kept. At Peace." — the publisher of Gathered Weekly, a free Christian newspaper for the Seacoast, and the creator of GatheredNow, a church directory for the Seacoast.</p>
+          </section>
+        </section>
+
+        <!-- ================= ISSUE #2 · LOCAL ================= -->
+        <section class="panel" data-issue="2" data-section="local" hidden>
+          <article>
+            <p class="kicker">Local happenings — Seacoast NH &amp; Southern Maine</p>
+            <h2 class="head">What's happening in the Seacoast</h2>
+          </article>
+
+          <article>
+            <h3 class="head">"Rock My Soul" holiday concert at St. John's UMC, Dover — Sun, Dec 13</h3>
+            <div class="body">
+              <p>ProjectMusicWorks brings its Rock My Soul Choir and Band (with horns) to <strong>St. John's United Methodist Church, 28 Cataract Ave, Dover, on Sunday, December 13, 4:00–6:00 PM</strong> — an afternoon of spirituals, gospel classics, and soulful Christmas songs ("Repeat the Sounding Joy"). Tickets listed from free to $28.29.</p>
+            </div>
+            <p class="source">(Source: Evvnt ticket listing for ProjectMusicWorks, crawled Dec 1, 2026.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">Bethany Church "Follow" showtimes set; Christmas Eve times announced</h3>
+            <div class="body">
+              <p>Bethany Church (Greenland) has confirmed showtimes for <em>Follow: A Family Christmas Show</em> — <strong>Fri Dec 11 at 7:00 PM, Sat Dec 12 at 3:00 and 7:00 PM, Sun Dec 13 at 3:00 PM</strong>, Greenland campus. Christmas Eve services: <strong>Dec 24 at 3:00, 5:00, and 8:00 PM (Greenland), 3:00 and 5:00 PM (Raymond), and 5:00 PM (Kittery Point)</strong>. The Dec 6 Family Christmas Party and Dec 13 Costa Rica missions-trip meeting stand as previously listed.</p>
+            </div>
+            <p class="source">(Source: PortsmouthNH.com event listings, crawled Dec 1–2, 2026; Bethany Church blog, "November 2026 Issue 2," Nov 26, 2026.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">First Parish Church Dover "Carols, Cookies and Community" — Thu, Dec 17</h3>
+            <div class="body">
+              <p>First Parish Church (<strong>218 Central Ave, Dover</strong>) holds its third annual <em>Carols, Cookies and Community</em> free holiday sing-along on <strong>Thursday, Dec 17, 6:30 PM</strong>, with songbooks and bells provided, followed by cookies and warm drinks. All ages welcome.</p>
+            </div>
+            <p class="source">(Source: Seacoastonline, Nov 27, 2026; also in the Dec 1 sweep via Great Bay Coffee News — confirmed by a second source.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">First Congregational Church: trolley caroling Dec 13, pantry drive through Advent</h3>
+            <div class="body">
+              <p>A First Congregational Church in Maine (UCC) is running "Stock Our Stable" through Advent — donations of food, hygiene, and household essentials for its Community Family Pantry — with a Christmas caroling outing by trolley on <strong>Sunday, December 13</strong>, after worship, returning to the church for lunch. Sign-up by Sunday, Dec 6.</p>
+            </div>
+            <p class="source">(Source: church newsletter, "Coming this Sunday, November 29, 2026," via Mailchimp archive.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">Also on the calendar</h3>
+            <ul class="plain">
+              <li><strong>BeFree Church (Dover)</strong> holds its Annual Meeting on <strong>Sunday, Dec 13</strong> (from the Dec 1 sweep; no new December items surfaced this week, and BeFree's Christmas Eve service times are not yet published — we will list them as soon as the church confirms them).</li>
+              <li><strong>Dover Baptist Church (151 Washington St, Dover):</strong> no special December events announced in public sources this week.</li>
+            </ul>
+          </article>
+
+          <p style="margin-top:1.5rem;">Looking for what's on this week? The <button type="button" class="jump" data-goto="events">Events tab</button> is the full directory.</p>
+        </section>
+
+        <!-- ================= ISSUE #2 · WORLD & PROPHECY ================= -->
+        <section class="panel" data-issue="2" data-section="world" hidden>
+          <article>
+            <p class="kicker">World &amp; Prophecy — Facts first, Scripture second</p>
+            <h2 class="head">The world, read against the Book</h2>
+            <p class="rule-note">Our rule: facts from credible sources with dates. No prophetic interpretation, no date-setting. Passages named here are ones readers commonly associate with these events — the paper does not claim any event fulfills any passage.</p>
+          </article>
+
+          <article>
+            <h3 class="head">Two churches and a monastery attacked in the West Bank in the first days of Advent</h3>
+            <div class="body">
+              <p>Attackers struck two churches and a monastery in the West Bank early <strong>Tuesday, Dec 1, 2026</strong>, as the Advent season opened: a fire was set inside a small Greek Catholic church in <strong>Taybeh</strong> — the last Christian village in the area — where soot covered the floor and nativity scene and graffiti reading "religious war" (in Hebrew) covered the walls; in <strong>Aboud</strong>, attackers tried to break into a church, vandalized the compound, and set fire to a priest's car; holy icons were desecrated and a fire set at a Russian Orthodox monastery. US Ambassador to Israel Mike Huckabee condemned the attacks, as did Prime Minister Benjamin Netanyahu. Local residents and church authorities blame Israeli settlers; the Latin Patriarchate of Jerusalem also responded.</p>
+            </div>
+            <p class="source">(Source: Daily Caller, Dec 1, 2026, reporting Associated Press and Guardian accounts with Getty Images from the scene.)</p>
+            <p class="passages"><strong>Commonly associated passages (association only):</strong> Matthew 24:9; John 15:20. This is first a persecution and prayer item.</p>
+          </article>
+
+          <article>
+            <h3 class="head">Israel's government on the brink of change</h3>
+            <div class="body">
+              <p>Following the October 27 elections, Yashar party leader <strong>Gadi Eisenkot</strong> sealed coalition agreements on <strong>Dec 1</strong> with all three of his principal partners — including former prime ministers Naftali Bennett and Yair Lapid's joint B'Yachad slate — commanding a <strong>48-seat bloc</strong> in the 120-seat Knesset, and moved to present a government for approval, potentially ousting longtime Prime Minister Benjamin Netanyahu, who has called supporters to rally outside the Knesset. Eisenkot's deadline to form a government is <strong>Dec 6</strong>. As of Dec 3, the composition of the proposed government had not been finalized, and a minority government relying on outside support remains possible.</p>
+            </div>
+            <p class="source">(Sources: Reuters via The Trent, Dec 2, 2026; Breitbart, Dec 1, 2026; Times of Israel reporting.)</p>
+            <p class="passages"><strong>Commonly associated passages (association only):</strong> Zechariah 12:3; Daniel 9.</p>
+          </article>
+
+          <article>
+            <h3 class="head">Russia reportedly helping Iran build missiles that could reach the US</h3>
+            <div class="body">
+              <p>Russian missile experts are helping Iran build key components of intercontinental ballistic missiles that could eventually put the US and all of Europe within range, according to Western officials cited by the <strong>Wall Street Journal (Dec 3, 2026)</strong> — including technical support for the RD-250 engine, which powers some of Russia's ICBMs. The same reporting notes the cautions: some US officials say it could still take Iran <strong>years</strong> to obtain an ICBM, and there is <strong>no evidence</strong> Russia is helping Iran with the guidance technology a long-range missile would need.</p>
+            </div>
+            <p class="source">(Source: Wall Street Journal, Dec 3, 2026.)</p>
+            <p class="passages"><strong>Commonly associated passages (association only):</strong> Ezekiel 38–39.</p>
+          </article>
+
+          <article>
+            <h3 class="head">Gaza international force — pilot deployment approved</h3>
+            <div class="body">
+              <p>Israel's government approved an "initial pilot" deployment of the International Stabilization Force into Gaza under the US postwar plan; foreign peacekeepers could enter as early as January.</p>
+            </div>
+            <p class="source">(Source: Reuters, Dec 1, 2026.)</p>
+          </article>
+        </section>
+
+        <!-- ================= ISSUE #2 · GOD IS MOVING ================= -->
+        <section class="panel" data-issue="2" data-section="moving" hidden>
+          <article>
+            <p class="kicker">Testimonies — National &amp; world</p>
+            <h2 class="head">What God is doing</h2>
+          </article>
+
+          <article>
+            <h3 class="head">🙏 Prayer focus: 14 people still held in Nigeria</h3>
+            <div class="body">
+              <p>Gunmen abducted 12 worshippers during a Sunday church service on <strong>Nov 15, 2026, in Kurmin Wali, Kaduna State, Nigeria</strong>; three later escaped, and <strong>nine remain captive as of Nov 26</strong>. Five more residents of the same community were abducted Oct 5 and are also still held — <strong>14 people in total</strong>. In separate attacks the same weekend, at least <strong>14 Christians were killed Nov 15–16</strong> across four Plateau State areas (Mangu, Riyom, Barkin Ladi, Bokkos). On Nov 12, Rep. Chris Smith chaired a House Foreign Affairs subcommittee hearing on Nigeria, where US officials acknowledged the violence "has not stopped" and called progress "insufficient."</p>
+              <p><strong>Pray for:</strong> the 14 captives in Kurmin Wali, and for the families in Plateau State grieving this week.</p>
+            </div>
+            <p class="source">(Source: International Christian Concern, Nov 26, 2026, corroborated by CathoNews, Nov 26, 2026; Plateau killings: ICC, Nov 17, 2026, via Faith Pixel; House hearing: Nov 12, 2026.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">99 baptisms in a Kentucky jail in 2026</h3>
+            <div class="body">
+              <p>Nineteen inmates were baptized in a single service on <strong>Tuesday, October 27, 2026</strong>, at the Warren County Regional Jail in Bowling Green, Kentucky, bringing the jail's 2026 total to <strong>99 baptisms</strong> — credited by jail officials to local churches and ministries showing up week after week. The same pattern is reported elsewhere: 45 inmates baptized at the Okaloosa County Jail in Florida, and three men at the Dickson County Jail in Tennessee after a Sunday service.</p>
+            </div>
+            <p class="source">(Source: Warren County Regional Jail's own Oct 28, 2026 post, as reported by CBN News, Nov 13, 2026 — "Freedom for the Captive: 99 Baptized in KY Jail as Scores of Inmates Turn to Jesus Across the US.")</p>
+          </article>
+
+          <article>
+            <h3 class="head">Iranian converts nearly match native Austrians in Vienna baptisms</h3>
+            <div class="body">
+              <p>Of the 179 adults baptized in the Archdiocese of Vienna in 2025, <strong>66 were born in Iran</strong> — almost as many as the 71 born in Austria. The pattern is holding: among nearly 230 adults preparing for baptism this year, <strong>72 are Iranian</strong> and 73 are native Austrian. In Iran, converts still face arrest and prison, so these baptisms are made with eyes wide open.</p>
+            </div>
+            <p class="source">(Source: National Catholic Register, Nov 13, 2026, "Why Are So Many Iranians Becoming Catholic in Austria?" — data shared by the Archdiocese of Vienna.)</p>
+          </article>
+
+          <article>
+            <h3 class="head">The baptism numbers keep coming</h3>
+            <ul class="plain">
+              <li><strong>Lakepointe Church (Dallas area):</strong> 882 baptized Sept 26–27, 2026, up from 682 last year. <span class="source" style="display:inline;">(Answered Faith / ChurchLeaders / CBN.)</span></li>
+              <li><strong>Church of Eleven22 (Jacksonville):</strong> 2,552 baptized in a single day, <strong>May 17, 2026</strong>, at Hanna Park — the largest in church history, with more than 14,000 attending. <span class="source" style="display:inline;">(CBN News, reported by Christianity Daily and FaithPot, May 2026.)</span></li>
+              <li><strong>UniteUS, Belmont University (Nashville):</strong> 329 decisions for Christ, Nov 10, 2026; baptisms followed. <span class="source" style="display:inline;">(Awake America, Nov 22.)</span></li>
+              <li><strong>ACCESS prayer gathering, AT&amp;T Stadium (Arlington, TX):</strong> an estimated 80,000 gathered for prayer. <span class="source" style="display:inline;">(Awake America, Nov 18.)</span></li>
+              <li><strong>France:</strong> 21,386 adults and adolescents baptized at the 2026 Easter vigil, up 28% year over year and triple a decade ago. <span class="source" style="display:inline;">(National Catholic Register via EWTN Vatican, mid-November.)</span></li>
+            </ul>
+          </article>
+
+          <div class="callout">
+            <h3>Tell us what God did</h3>
+            <p>Testimonies, local happenings, events, prayer requests, and corrections — the newsroom takes them all on Facebook. Send Shane a message on Facebook with your story, or comment on this issue's announcement post, and it's in line for an upcoming issue. Tell it plain: who, where, when, and what God did.</p>
+          </div>
+        </section>
+
+        <!-- ================= ISSUE #2 · EVENTS ================= -->
+        <section class="panel" data-issue="2" data-section="events" hidden>
+          <article>
+            <p class="kicker">The GatheredNow directory</p>
+            <h2 class="head">Events — every gathering, one place</h2>
+            <p class="rule-note">Weekly gatherings from the GatheredNow directory; no new church submissions came in this week. Times are each church's usual weekly pattern — check with the church before you go.</p>
+          </article>
+
+          <h3 class="day-head">Friday, Dec 4</h3>
+          <ul class="plain">
+            <li><strong>Dover Festival of Trees</strong> — Rivermill at Dover Landing, 4:00–8:00 PM. The Seacoast's big Christmas kickoff — see the front page.</li>
+            <li><strong>Youth Group — Middle &amp; High School</strong> — BeFree Church, Dover, 6:00 PM. Pizza, games, worship, and a short real talk on handling stress and anxiety. Separate middle and high school small groups after.</li>
+            <li><strong>Marriage &amp; Family Night</strong> — Dover Baptist Church, Dover, 6:30 PM. Dinner together, then couples split for a practical session on communication while kids have their own program downstairs. Childcare included.</li>
+          </ul>
+
+          <h3 class="day-head">Saturday, Dec 5</h3>
+          <ul class="plain">
+            <li><strong>Men's Breakfast</strong> — Grace Community Church, Rochester, 8:00 AM. Full breakfast, a ten-minute testimony, tables that actually talk. Done by 9:30. $5 suggested donation, free if that's a barrier.</li>
+            <li><strong>Food Pantry &amp; Serve Morning</strong> — St. John's United Methodist Church, Dover, 9:00 AM. Stock shelves, pack boxes, serve neighbors. Volunteers and shoppers both welcome.</li>
+            <li><strong>★ Seacoast Worship &amp; Prayer Night (featured)</strong> — Bethany Church, Greenland, 6:30 PM. Churches from Dover, Portsmouth, and Rochester under one roof — worship, prayer for the Seacoast, coffee after. No ticket, no pressure. Doors at 6:00; arrive early for parking.</li>
+          </ul>
+
+          <h3 class="day-head">Sunday, Dec 6</h3>
+          <ul class="plain">
+            <li><strong>Sunday Service</strong> — BeFree Church, Dover, 10:00 AM. Worship gathering at 1 Washington St, downtown Dover. Kids ministry (infants through 8th grade) during the service.</li>
+            <li><strong>Sunday Worship Service</strong> — First Parish Church, Dover, 10:00 AM. Traditional service — hymns, choir, sermon, coffee hour after.</li>
+            <li><strong>Sunday Worship Service</strong> — First Parish Church, Somersworth, 10:00 AM. Hymns, Scripture, prayer, and a sermon, with coffee hour in the parish hall after.</li>
+          </ul>
+
+          <h3 class="day-head">Monday, Dec 7</h3>
+          <ul class="plain">
+            <li><strong>Grief Support Group</strong> — Durham Evangelical Church, Durham, 6:30 PM. A gentle group for anyone grieving a loss — recent or years old. You will never be required to share.</li>
+            <li><strong>Monday Night Bible Study — Romans</strong> — New Life Church, Portsmouth, 7:00 PM. Verse-by-verse walk through Romans with plenty of discussion time.</li>
+          </ul>
+
+          <p class="rule-note" style="margin-top:1.5rem;">Have an event to list? Churches and group leaders can submit gatherings through the GatheredNow directory — listings are free, and the directory's web address is coming soon.</p>
+        </section>
+
+        <!-- ================= ISSUE No. 1 · FRONT PAGE ================= -->
+        <section class="panel" data-issue="1" data-section="front" hidden>
+          <article>
+            <p class="kicker">From the publisher</p>
+            <h2 class="head">Why a Christian newspaper, and why now</h2>
+            <p class="byline">By Shane Sanford, Publisher · Dover, NH</p>
+            <div class="body">
+              <p>Local papers are disappearing, and the ones left don't cover the biggest thing happening in our towns: what God is doing. Churches are feeding people, addicts are getting free, families are being put back together — and almost none of it ever gets written down anywhere.</p>
+              <p>Gathered Weekly exists to write it down. Every week: what's happening at Seacoast churches, what's happening in the world and how it lines up with Scripture and Bible prophecy, and testimonies of what God is doing locally and around the world. Free to everyone, because good news shouldn't have a paywall.</p>
+              <p>I'm a Stage 4 cancer survivor. God kept me here for a reason, and part of that reason is this paper. Read it, share it, and if you see God move — tell us, so we can print it.</p>
+            </div>
+          </article>
+
+          <aside class="verse-box" aria-label="Verse of the week">
+            <p class="vlabel">Verse of the Week</p>
+            <p class="vtext">"Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee."</p>
+            <p class="vref">— Isaiah 26:3 (KJV)</p>
+          </aside>
+
+          <article>
+            <p class="kicker">Check the Book</p>
+            <h3 class="head">"The lion shall lie down with the lamb" — except the Bible never said that</h3>
+            <div class="body">
+              <p>You've seen it on posters, plaques, and church walls your whole life. It's not in the Bible. Not once. Here's what Isaiah actually wrote:</p>
+              <blockquote class="pull">"The wolf also shall dwell with the lamb, and the leopard shall lie down with the kid; and the calf and the young lion and the fatling together; and a little child shall lead them." — Isaiah 11:6 (KJV)</blockquote>
+              <p>The wolf — not the lion lying down with the lamb. Isaiah said it the same way twice (see Isaiah 65:25). Somewhere along the way somebody swapped the animals because it sounded better, and generations quoted the plaque instead of the page. In this paper, we quote the page. Check us — that's the whole point.</p>
+            </div>
+          </article>
+
+          <section class="in-this-issue" aria-label="In this issue">
+            <h3 class="head" style="font-size:1.3rem;">In this issue</h3>
+            <ul>
+              <li><button type="button" class="jump" data-goto="local">Local →</button> What's happening at Seacoast churches, and how your church gets listed free.</li>
+              <li><button type="button" class="jump" data-goto="world">World &amp; Prophecy →</button> How this paper reads world news against Scripture — facts first, prophecy second, guessing never.</li>
+              <li><button type="button" class="jump" data-goto="moving">God Is Moving →</button> Testimonies from here and around the world — starting with yours.</li>
+              <li><button type="button" class="jump" data-goto="events">Events →</button> The GatheredNow directory: every church gathering, one place, searchable by town and day.</li>
+            </ul>
+          </section>
+        </section>
+
+        <!-- ================= ISSUE No. 1 · LOCAL ================= -->
+        <section class="panel" data-issue="1" data-section="local" hidden>
+          <article>
+            <p class="kicker">Local happenings</p>
+            <h2 class="head">What's happening in the Seacoast</h2>
+            <div class="body">
+              <p>This page is the paper's hometown desk: Dover, Portsmouth, Somersworth, Rochester, and the towns around them. Church suppers, food pantries, recovery meetings, youth nights, new ministries, baptisms, building projects, pastors coming and going — if it's happening in a local church, it belongs here.</p>
+              <p>For our inaugural issue, the desk is open and we're collecting. Churches list free — always. Readers: if your church did something worth celebrating, or is about to, send it in and we'll put it in next week's issue.</p>
+            </div>
+          </article>
+          <article>
+            <h3 class="head">What we cover locally</h3>
+            <ul class="plain">
+              <li>Church events, services, and special nights</li>
+              <li>Food, clothing, and help ministries serving our neighbors</li>
+              <li>Recovery and support gatherings</li>
+              <li>Youth and family happenings</li>
+              <li>Local testimonies — see the God Is Moving page</li>
+              <li>New churches, new pastors, and milestones worth honoring</li>
+            </ul>
+          </article>
+          <p style="margin-top:1.5rem;">Looking for what's on this week? The <button type="button" class="jump" data-goto="events">Events tab</button> is the full directory.</p>
+        </section>
+
+        <!-- ================= ISSUE No. 1 · WORLD & PROPHECY ================= -->
+        <section class="panel" data-issue="1" data-section="world" hidden>
+          <article>
+            <p class="kicker">World happenings · Bible prophecy</p>
+            <h2 class="head">The world, read against the Book</h2>
+            <div class="body">
+              <p>Every week this page takes the biggest stories in the world — wars, nations rising and falling, Israel, the church under pressure and the church exploding with growth — and asks the only question this paper cares about: what does Scripture say about this?</p>
+              <p>We do it in a set order, and we don't cheat the order:</p>
+            </div>
+          </article>
+          <div class="grid2">
+            <div class="card">
+              <h4>1 · What happened</h4>
+              <p>The facts first, from named sources, separated from opinion. If we can't verify it, we don't print it as fact.</p>
+            </div>
+            <div class="card">
+              <h4>2 · What Scripture says</h4>
+              <p>The passages that actually speak to it — quoted in full, in context, so you can check the Book yourself.</p>
+            </div>
+            <div class="card">
+              <h4>3 · What we don't know</h4>
+              <p>Prophecy is God's business. We will point at the page and say "watch this" — we will never set dates or sell fear.</p>
+            </div>
+          </div>
+          <article>
+            <h3 class="head">On our watch list</h3>
+            <ul class="plain">
+              <li>Israel and Jerusalem — the center of the prophetic map (Zechariah 12)</li>
+              <li>The persecuted church — and the underground church growing fastest where it's hunted</li>
+              <li>Revival outbreaks — college campuses, small towns, unlikely places</li>
+              <li>Nations aligning, currencies shifting, and the push toward global systems (Revelation 13 read carefully, not fearfully)</li>
+            </ul>
+            <p class="rule-note">First full World &amp; Prophecy report lands in Issue No. 2. See a story we should cover? Send it from the God Is Moving page — pick "World / prophecy tip."</p>
+          </article>
+        </section>
+
+        <!-- ================= ISSUE No. 1 · GOD IS MOVING ================= -->
+        <section class="panel" data-issue="1" data-section="moving" hidden>
+          <article>
+            <p class="kicker">Testimonies — National &amp; world</p>
+            <h2 class="head">What God is doing</h2>
+            <div class="body">
+              <p>This is the heart of the paper. Not arguments — evidence. Healings, salvations, prodigals home, addictions broken, prayers answered in ways nobody can explain away. Locally first, then from around the world.</p>
+              <p>The publisher's own story stands behind this page: Shane Sanford of Dover heard "Stage 4" and is still here — kept, by his own testimony, by God. If He did it here, He can do it anywhere, and this page exists to keep the receipts.</p>
+              <p>Issue No. 1 opens the testimony desk. The first stories we print will be the ones readers send in — starting now.</p>
+            </div>
+          </article>
+          <div class="callout">
+            <h3>Tell us what God did</h3>
+            <p>Testimonies, local happenings, events, prayer requests, and corrections — the newsroom takes them all on Facebook. Send Shane a message on Facebook with your story, or comment on the paper's announcement post, and it's in line for an upcoming issue. Tell it plain: who, where, when, and what God did.</p>
+          </div>
+        </section>
+
+        <!-- ================= ISSUE No. 1 · EVENTS ================= -->
+        <section class="panel" data-issue="1" data-section="events" hidden>
+          <article>
+            <p class="kicker">The GatheredNow directory</p>
+            <h2 class="head">Events — every gathering, one place</h2>
+            <div class="body">
+              <p>Think of it like AuctionZip, but for the church: instead of hunting through a dozen church Facebook pages to find out what's on this week, every gathering lives in one directory — searchable by town and by day of the week.</p>
+              <p>This is GatheredNow, the sister project to this paper, and its listings live right here in the paper every week: the gatherings closest to you, on the days you actually have free — not just Sunday morning.</p>
+            </div>
+          </article>
+          <article>
+            <h3 class="head">What you'll find in the directory</h3>
+            <div class="grid2">
+              <div class="card"><h4>Sunday services</h4><p>Morning and evening, every tradition</p></div>
+              <div class="card"><h4>Midweek Bible studies</h4><p>Small groups and community groups</p></div>
+              <div class="card"><h4>Youth &amp; young adults</h4><p>Nights built for the next generation</p></div>
+              <div class="card"><h4>Recovery gatherings</h4><p>Christ-centered recovery, open doors</p></div>
+              <div class="card"><h4>Prayer meetings</h4><p>Early morning, lunchtime, and all-night</p></div>
+              <div class="card"><h4>Community meals &amp; pantries</h4><p>Churches feeding their towns</p></div>
+              <div class="card"><h4>Worship &amp; revival nights</h4><p>Special services and guest nights</p></div>
+              <div class="card"><h4>Men's &amp; women's gatherings</h4><p>Breakfasts, studies, and retreats</p></div>
+            </div>
+          </article>
+          <div class="callout">
+            <h3>Churches: listing is free. Forever.</h3>
+            <p>Add your gathering by messaging Shane on Facebook (say it's an event to list), and it runs in the directory and in this paper. Featured placement — top of the list, in the weekly email — is on the Advertise page.</p>
+            <p><button type="button" class="jump" data-goto="moving">Send a gathering →</button></p>
+          </div>
+        </section>
+
+        <!-- ================= ADVERTISE (shared) ================= -->
+        <section class="panel" data-section="advertise" hidden>
+          <article>
+            <p class="kicker">Rate card</p>
+            <h2 class="head">Advertise in Gathered Weekly</h2>
+            <div class="body">
+              <p>The paper is free to readers because local businesses and churches carry it. Your ad runs in the paper, on this site, and in the weekly email blast — in front of a Seacoast Christian audience that already shows up every day, starting from a community of 7,300 followers and an email list that grows with every issue.</p>
+            </div>
+          </article>
+
+          <div class="rates">
+            <div class="rate founding">
+              <p class="tier">Founding Advertiser</p>
+              <p class="price">$150<span>/mo</span></p>
+              <p class="desc">First 10 businesses &amp; churches only. Rate locked for as long as you stay — when it's gone, it's gone.</p>
+            </div>
+            <div class="rate recurring">
+              <p class="tier">Recurring Partner</p>
+              <p class="price">$250<span>/mo</span></p>
+              <p class="desc">Commit to recurring monthly advertising and your rate drops to $250 — half price, every month, no re-negotiating.</p>
+            </div>
+            <div class="rate">
+              <p class="tier" style="color:var(--dim);">Standard</p>
+              <p class="price">$500<span>/mo</span></p>
+              <p class="desc">Month-to-month placement in the paper, the site, and the weekly email.</p>
+            </div>
+          </div>
+
+          <article>
+            <h3 class="head">Every tier includes</h3>
+            <ul class="plain">
+              <li>Ad placement in every weekly issue and in the weekly email blast</li>
+              <li>Your listing on this site for the full month</li>
+              <li>Churches: your events featured in the Events directory</li>
+              <li>A real local audience — Seacoast readers, not bought traffic</li>
+            </ul>
+          </article>
+
+          <article>
+            <h3 class="head">More ways in</h3>
+            <ul class="plain">
+              <li><strong>Featured event listing</strong> — your church's special night at the top of the directory</li>
+              <li><strong>Verse of the Week sponsorship</strong> — "brought to you by" the most-read box in the paper</li>
+              <li><strong>Classifieds</strong> — jobs, services, and items for the community, priced per issue</li>
+              <li><strong>Print rack edition (coming)</strong> — a free printed paper in church lobbies, once advertisers ask for it</li>
+            </ul>
+          </article>
+
+          <div class="callout">
+            <h3>Claim a spot</h3>
+            <p>Founding spots go in the order inquiries arrive. Fill out the short advertising form with your business or church name and the tier you want — Founding ($150/mo), Recurring Partner ($250/mo), or Standard ($500/mo) — and you'll get the full rate card and the open spots back.</p>
+            <p><a class="subscribe-btn" href="https://forms.gle/EXLqKu13iJxaVewS6" target="_blank" rel="noopener noreferrer">Claim a spot — advertising form</a></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Subscribe — always visible -->
+      <section class="subscribe" aria-label="Subscribe by email">
+        <h2>Get the paper free, every week, in your inbox</h2>
+        <p>One email a week — the new issue, the week's gatherings, and the verse. No spam, no cost, unsubscribe anytime.</p>
+        <p>To join the free weekly email list, tap Subscribe and fill out the short sign-up form — you'll be added to the list and the next issue lands in your inbox.</p>
+        <p><a class="subscribe-btn" href="https://forms.gle/1QdjkMK25iHQqBMg7" target="_blank" rel="noopener noreferrer">Subscribe — join the free email list</a></p>
+      </section>
+
+      <footer>
+        <p class="fname">Gathered Weekly</p>
+        <p>Published in Dover, New Hampshire · Free to everyone · "Thy word is a lamp unto my feet, and a light unto my path." — Psalm 119:105</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var state = { issue: "2", section: "front" };
+        var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+        var navBtns = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+        var btnIssue2 = document.getElementById("btnIssue2");
+        var btnIssue1 = document.getElementById("btnIssue1");
+        var backBtn = document.getElementById("backToCurrent");
+        var prevNote = document.getElementById("prevNote");
+        var issueLabel = document.getElementById("issueLabel");
+        var issueDate = document.getElementById("issueDate");
+
+        function render(scrollTop) {
+          panels.forEach(function (p) {
+            var pSection = p.getAttribute("data-section");
+            var pIssue = p.getAttribute("data-issue");
+            var show;
+            if (pSection === "advertise") {
+              show = state.section === "advertise";
+            } else {
+              show = pIssue === state.issue && pSection === state.section;
+            }
+            p.hidden = !show;
+          });
+          navBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-section") === state.section ? "true" : "false");
+          });
+          btnIssue2.setAttribute("aria-pressed", state.issue === "2" ? "true" : "false");
+          btnIssue1.setAttribute("aria-pressed", state.issue === "1" ? "true" : "false");
+          prevNote.hidden = state.issue !== "1";
+          if (state.issue === "2") {
+            issueLabel.textContent = "Vol. I · Issue #2";
+            issueDate.textContent = "Friday, December 4, 2026";
+          } else {
+            issueLabel.textContent = "Vol. I · No. 1 — Inaugural Issue";
+            issueDate.textContent = "Wednesday, December 2, 2026";
+          }
+          document.title = state.issue === "2"
+            ? "Gathered Weekly — Issue #2, December 4, 2026"
+            : "Gathered Weekly — Issue No. 1, December 2, 2026";
+          if (scrollTop) window.scrollTo(0, 0);
+        }
+
+        function setSection(s) { state.section = s; render(true); }
+        function setIssue(i) {
+          state.issue = i;
+          if (state.section === "advertise") state.section = "front";
+          render(true);
+        }
+
+        navBtns.forEach(function (b) {
+          b.addEventListener("click", function () { setSection(b.getAttribute("data-section")); });
+        });
+        btnIssue2.addEventListener("click", function () { setIssue("2"); });
+        btnIssue1.addEventListener("click", function () { setIssue("1"); });
+        backBtn.addEventListener("click", function () { setIssue("2"); });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
+          el.addEventListener("click", function () { setSection(el.getAttribute("data-goto")); });
+        });
+
+        render(false);
+      })();
+    </script>
+  </body>
+</html>
