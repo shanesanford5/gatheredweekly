@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Gathered Weekly — a free Christian newspaper from Dover, New Hampshire. Local happenings, world news through the lens of Scripture, and what God is doing here and everywhere." />
     <link rel="icon" href="data:," />
+    <link rel="canonical" href="https://gatheredweekly.com/" />
     <title>Gathered Weekly — A Free Christian Newspaper</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -161,17 +162,18 @@
         <h1>Gathered Weekly</h1>
         <p class="tagline">Local happenings. World news through the lens of Scripture. What God is doing — here, and everywhere.</p>
         <div class="issue-line">
-          <span id="issueLabel">Vol. I · Issue #2</span>
+          <span id="issueLabel">Vol. I · Issue #3</span>
           <span class="free">Free to everyone — always</span>
-          <span id="issueDate">Friday, December 4, 2026</span>
+          <span id="issueDate">Friday, December 11, 2026</span>
         </div>
         <div class="switcher" role="group" aria-label="Choose an issue">
-          <button type="button" class="pill" id="btnIssue2" aria-pressed="true">Issue #2 — Current</button>
+          <button type="button" class="pill" id="btnIssue3" aria-pressed="true">Issue #3 — Current</button>
+          <button type="button" class="pill" id="btnIssue2" aria-pressed="false">Issue #2 — Previous</button>
           <button type="button" class="pill" id="btnIssue1" aria-pressed="false">Issue No. 1 — Previous</button>
         </div>
         <p class="prev-note" id="prevNote" hidden>
-          You are reading the previous issue, No. 1 — the inaugural issue.
-          <button type="button" id="backToCurrent">Back to Issue #2</button>
+          You are reading a previous issue.
+          <button type="button" id="backToCurrent">Back to Issue #3</button>
         </p>
       </header>
 
@@ -187,8 +189,194 @@
       </nav>
 
       <main id="paper">
+        <!-- ================= ISSUE #3 · FRONT PAGE ================= -->
+        <section class="panel" data-issue="3" data-section="front">
+          <article>
+            <p class="kicker">From the publisher</p>
+            <h2 class="head"><a href="articles/this-week-we-pray-by-name.html">This week, we pray by name</a></h2>
+            <p class="byline">By Shane Sanford, Publisher · Dover, NH</p>
+            <div class="body">
+              <p>Hey family,</p>
+              <p>Issue #3, and I wish I could tell you this week was all Christmas lights. It isn't. In Nigeria, 134 people are dead after attacks on ten rural communities in Barkin Ladi, and families who lost everything are sleeping in church buildings tonight because that's what's left standing. In India, a congregation says a mob broke up their Sunday worship and threatened to burn their church if they gather again.</p>
+              <p>So before the lights and the music and all of it, we pray by name this week. Barkin Ladi. Siliguri. The families burying their dead, and the pastor who filed a police complaint and still plans to open his doors at Christmas.</p>
+              <p>And here at home, we do the other half of it: we open our doors wider. Bethany Church in Greenland opens its family Christmas show this weekend. Churches across the Seacoast are listing their gatherings on GatheredNow. Somebody sitting alone tonight is looking for a door to walk through — let's make sure they can find yours.</p>
+              <p>God kept me. He's keeping you too. Merry Christmas.</p>
+              <p>— Shane</p>
+            </div>
+          </article>
+
+          <article>
+            <p class="kicker">Front page · Persecution watch</p>
+            <h2 class="head"><a href="articles/134-dead-in-barkin-ladi-and-churches-have-become-shelters.html">134 dead in Barkin Ladi — and churches have become shelters</a></h2>
+            <div class="body">
+              <p>Armed groups attacked <strong>ten rural communities in Barkin Ladi, Plateau State, Nigeria</strong>, in the first days of December — just weeks before Christmas. The updated report, from the <strong>Justice, Development and Peace Commission in Jos, Nigeria's National Emergency Management Agency, and the Nigerian Red Cross</strong>, puts the death toll at <strong>134</strong>. Another <strong>155 people were injured</strong>, and <strong>more than 2,000 people have been forced from their homes</strong>.</p>
+              <p>Churches and private homes have become shelters for displaced families. Aid to the Church in Need, reporting the updated figures, said it plain: behind every statistic is a human life, a grieving family.</p>
+              <p><strong>Pray for:</strong> the families in Barkin Ladi burying their dead, the 155 injured, and the displaced sleeping in church buildings tonight because home isn't safe.</p>
+            </div>
+            <p class="source">(Source: Aid to the Church in Need, Dec 8, 2026, reporting the joint Justice, Development and Peace Commission (Jos) / NEMA / Nigerian Red Cross update.)</p>
+          </article>
+
+          <aside class="verse-box" aria-label="Verse of the week">
+            <p class="vlabel">Verse of the Week</p>
+            <p class="vtext">"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness."</p>
+            <p class="vref">— Isaiah 41:10 (KJV)</p>
+          </aside>
+
+          <article>
+            <p class="kicker">Check the Book</p>
+            <h3 class="head"><a href="articles/god-needed-another-angel-check-the-book.html">"God needed another angel" — check the Book</a></h3>
+            <div class="body">
+              <p>At every funeral, somebody says it: <em>"God needed another angel."</em> It is said with love, and it is meant as comfort. But is it in the Book?</p>
+              <p>Search the Scriptures and you will not find people becoming angels when they die. Angels are their own created order — <em>"Are they not all ministering spirits, sent forth to minister for them who shall be heirs of salvation?"</em> — Hebrews 1:14 (KJV). And God does not take our loved ones because He was short-handed in heaven.</p>
+              <p>What the Book says is better: <em>"Precious in the sight of the LORD is the death of his saints."</em> — Psalm 116:15 (KJV). Precious. Not needed to fill a vacancy — precious to Him.</p>
+            </div>
+            <p class="source">(Verses quoted from the King James Version: Hebrews 1:14; Psalm 116:15.)</p>
+          </article>
+
+          <section class="in-this-issue" aria-label="In this issue">
+            <h3 class="head" style="font-size:1.3rem;">In this issue</h3>
+            <p style="color:var(--dim); margin:0.3rem 0 0;">Verse of the Week · Local Happenings · God Is Moving · World &amp; Prophecy · Events from GatheredNow · Check the Book</p>
+            <ul>
+              <li><button type="button" class="jump" data-goto="local">Local →</button> Bethany's "Follow" opens this weekend, Amare Cantare sings Advent, and York Bible Church joins the directory.</li>
+              <li><button type="button" class="jump" data-goto="world">World &amp; Prophecy →</button> A threatened church in India, 30,608 attacks documented in Nicaragua, and pastors convicted in their own church in Sudan — facts first, Scripture second.</li>
+              <li><button type="button" class="jump" data-goto="moving">God Is Moving →</button> This week's prayer focus: Barkin Ladi, Siliguri, and the churches still standing.</li>
+              <li><button type="button" class="jump" data-goto="events">Events →</button> The GatheredNow directory for the weekend — the Christmas show, Sunday services, and Christmas Eve times.</li>
+            </ul>
+          </section>
+
+          <section class="about-publisher" aria-label="About the Publisher">
+            <h3>About the Publisher</h3>
+            <p>Shane Sanford is a Stage 4 cancer survivor, public speaker, and digital creator from Dover, New Hampshire. He has shared his story on the radio and speaks to churches and groups about faith, hope, and perseverance. He is the founder of KEPT — "Blessed. Kept. At Peace." — the publisher of Gathered Weekly, a free Christian newspaper for the Seacoast, and the creator of GatheredNow, a church directory for the Seacoast.</p>
+          </section>
+        </section>
+
+        <!-- ================= ISSUE #3 · LOCAL ================= -->
+        <section class="panel" data-issue="3" data-section="local" hidden>
+          <article>
+            <p class="kicker">Local happenings — Seacoast NH &amp; Southern Maine</p>
+            <h2 class="head">What's happening in the Seacoast</h2>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/bethany-church-opens-follow-this-weekend-in-greenland.html">Bethany Church opens "Follow" this weekend in Greenland</a></h3>
+            <div class="body">
+              <p><strong>Bethany Church in Greenland</strong> opens <em>Follow: A Family Christmas Show</em> this weekend — <strong>Friday, Dec 11 at 7:00 PM; Saturday, Dec 12 at 3:00 and 7:00 PM; Sunday, Dec 13 at 3:00 PM</strong> — at the Greenland campus, <strong>500 Breakfast Hill Road</strong>. The show follows Parker, a young content creator with big dreams, in a Christmas adventure of music and laughter. Tickets are at <strong>followchristmas.com</strong>, and the show is listed on <strong>GatheredNow</strong>.</p>
+            </div>
+            <p class="source">(Sources: PortsmouthNH.com event listing; Bethany Church. Listing verified on GatheredNow.)</p>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/amare-cantare-sings-advent-in-portsmouth-wed-dec-16.html">Amare Cantare sings "Advent" in Portsmouth — Wed, Dec 16</a></h3>
+            <div class="body">
+              <p><strong>Amare Cantare</strong> presents its <em>Advent</em> concert on <strong>Wednesday, December 16, at 7:00 PM</strong> at <strong>Middle Street Baptist Church, 18 Court St, Portsmouth</strong> — a midweek hour of Advent music in the middle of the Christmas rush.</p>
+            </div>
+            <p class="source">(Source: GiveLively event listing for Amare Cantare, Dec 2026.)</p>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/york-bible-church-joins-the-directory.html">York Bible Church joins the directory</a></h3>
+            <div class="body">
+              <p><strong>York Bible Church in York, Maine</strong> (61 York Street) is now listed on <strong>GatheredNow</strong> — Non-Denominational, yorkbible.church, Sunday worship at <strong>9:30 AM</strong> — and will be listing its events in the directory and sharing this paper with its congregation. That is how this grows: one church at a time, opening its doors a little wider.</p>
+            </div>
+            <p class="source">(Source: York Bible Church, correspondence with the publisher, Dec 10, 2026; listing verified on GatheredNow.)</p>
+          </article>
+
+          <p style="margin-top:1.5rem;">Looking for what's on this week? The <button type="button" class="jump" data-goto="events">Events tab</button> is the full directory.</p>
+        </section>
+
+        <!-- ================= ISSUE #3 · WORLD & PROPHECY ================= -->
+        <section class="panel" data-issue="3" data-section="world" hidden>
+          <article>
+            <p class="kicker">World &amp; Prophecy — Facts first, Scripture second</p>
+            <h2 class="head">The world, read against the Book</h2>
+            <p class="rule-note">Our rule: facts from credible sources with dates. No prophetic interpretation, no date-setting. Passages named here are ones readers commonly associate with these events — the paper does not claim any event fulfills any passage.</p>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/a-church-in-india-says-a-mob-broke-up-sunday-worship.html">A church in India says a mob broke up Sunday worship</a></h3>
+            <div class="body">
+              <p><strong>Rhema Pentecostal Ministry in Siliguri, West Bengal, India</strong>, says a mob broke up its Sunday worship on <strong>December 6</strong> — damaging the cross on the property, mocking the communion elements, and threatening to burn the church down if services continued. Pastor <strong>Pradeep Gurung</strong> filed a police complaint on Dec 7, and Christian leaders in the area are asking authorities for protection for Christmas services. The allegations are as reported by the congregation; the police stamp on the complaint read "Received, Content Not Verified."</p>
+            </div>
+            <p class="source">(Sources: Christian Today India and Matters India, Dec 7–8, 2026. Allegations as reported by the congregation.)</p>
+            <p class="passages"><strong>Commonly associated passages (association only):</strong> Matthew 24:9; John 15:20. This is first a persecution and prayer item.</p>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/nicaragua-30608-attacks-on-the-church-since-2018.html">Nicaragua: 30,608 attacks on the Church since 2018</a></h3>
+            <div class="body">
+              <p>A report released <strong>December 10</strong> by exiled Nicaraguan lawyer <strong>Martha Patricia Molina</strong> — the eighth edition of <em>Nicaragua: A Persecuted Church</em> — documents <strong>30,608 attacks on the Catholic Church from April 2018 through October 2026</strong>. Of that total, <strong>1,054 were direct attacks</strong> and <strong>29,554 were police bans on processions and popular piety</strong>; <strong>326 bishops, priests, deacons, seminarians, and religious were forced to leave the country</strong>. Annual counts have fallen since a 2023 peak — Molina warns the decline masks fear and silenced voices, not relief. The quiet kind of persecution: not mobs, but paperwork, bans, and fear.</p>
+            </div>
+            <p class="source">(Source: CathoNews, Dec 10, 2026, reporting Martha Patricia Molina, "Nicaragua: A Persecuted Church," eighth edition, released Dec 10, 2026.)</p>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/convicted-of-trespassing-in-their-own-church.html">Convicted of trespassing in their own church</a></h3>
+            <div class="body">
+              <p>Four pastors and an employee of the <strong>Sudanese Church of Christ</strong> were convicted on <strong>November 30</strong> of criminal trespass — for entering their own church headquarters in Omdurman, Sudan. Each was fined <strong>one million Sudanese pounds (nearly $1,700)</strong> and ordered evicted, according to Christian Solidarity Worldwide; the fines were paid, the five released, and an appeal is planned. The case dates to <strong>August 2017</strong>; acquitted twice, in 2018 and 2020, the leaders learned only recently that Sudan's Supreme Court overturned the second acquittal in 2022 and ordered convictions.</p>
+            </div>
+            <p class="source">(Sources: Christian Solidarity Worldwide, Dec 1, 2026; The Christian Post, Dec 8, 2026; Baptist Press, Dec 2026.)</p>
+          </article>
+        </section>
+
+        <!-- ================= ISSUE #3 · GOD IS MOVING ================= -->
+        <section class="panel" data-issue="3" data-section="moving" hidden>
+          <article>
+            <p class="kicker">Testimonies — National &amp; world</p>
+            <h2 class="head">What God is doing</h2>
+          </article>
+
+          <article>
+            <h3 class="head"><a href="articles/prayer-focus-barkin-ladi-siliguri-and-the-churches-still-standing.html">🙏 Prayer focus: Barkin Ladi, Siliguri, and the churches still standing</a></h3>
+            <div class="body">
+              <p><strong>Barkin Ladi, Nigeria.</strong> 134 dead, 155 injured, more than 2,000 displaced. Churches have become shelters. Pray for the families burying their dead, for the injured, and for the ones sleeping in a church tonight because home isn't safe.</p>
+              <p><strong>Siliguri, India.</strong> Rhema Pentecostal Ministry says a mob broke up its Dec 6 worship and threatened to burn the church if services continue. Pray for Pastor Pradeep Gurung and that congregation — that they gather at Christmas without fear.</p>
+              <p><strong>Omdurman, Sudan.</strong> Four pastors and a church employee, convicted of trespassing in their own church headquarters, fined and ordered out, with an appeal planned. Pray for their protection and for the Sudanese Church of Christ.</p>
+              <p>We get to worship freely here. Let's not waste that freedom — and let's not look away from the ones who pay for theirs.</p>
+            </div>
+            <p class="source">(Sources: Aid to the Church in Need, Dec 8, 2026; Christian Today India and Matters India, Dec 7–8, 2026; Christian Solidarity Worldwide, Dec 1, 2026.)</p>
+          </article>
+
+          <div class="callout">
+            <h3>Tell us what God did</h3>
+            <p>Testimonies, local happenings, events, prayer requests, and corrections — the newsroom takes them all on Facebook. Send Shane a message on Facebook with your story, or comment on this issue's announcement post, and it's in line for an upcoming issue. Tell it plain: who, where, when, and what God did.</p>
+          </div>
+        </section>
+
+        <!-- ================= ISSUE #3 · EVENTS ================= -->
+        <section class="panel" data-issue="3" data-section="events" hidden>
+          <article>
+            <p class="kicker">The GatheredNow directory</p>
+            <h2 class="head"><a href="articles/events-december-11-14-from-gatherednow.html">Events — every gathering, one place</a></h2>
+            <p class="rule-note">From the GatheredNow directory (gatherednow.com) — search by church name, town, keyword, or ZIP code. Times are each church's usual pattern — check with the church before you go.</p>
+          </article>
+
+          <h3 class="day-head">Friday, Dec 11</h3>
+          <ul class="plain">
+            <li><strong>★ Follow: A Family Christmas Show</strong> — Bethany Church, Greenland (500 Breakfast Hill Rd), 7:00 PM. Also Sat 3:00 &amp; 7:00 PM, Sun 3:00 PM. Tickets at followchristmas.com.</li>
+          </ul>
+
+          <h3 class="day-head">Sunday, Dec 13</h3>
+          <ul class="plain">
+            <li><strong>Sunday Worship</strong> — York Bible Church, York, ME, 9:30 AM.</li>
+            <li><strong>Sunday Service</strong> — BeFree Church, Dover, 10:00 AM. Kids ministry during the service.</li>
+            <li><strong>Sunday Service</strong> — First Congregational Church, UCC, Farmington, 10:00 AM.</li>
+            <li><strong>Sunday Worship</strong> — Christ Church, Exeter, 8:00 and 10:00 AM.</li>
+            <li><strong>"Rock My Soul" holiday concert</strong> — St. John's United Methodist Church, Dover, 4:00–6:00 PM.</li>
+          </ul>
+
+          <h3 class="day-head">Coming up</h3>
+          <ul class="plain">
+            <li><strong>Amare Cantare "Advent" concert</strong> — Middle Street Baptist Church, Portsmouth, Wed Dec 16, 7:00 PM.</li>
+            <li><strong>Carols, Cookies and Community</strong> — First Parish Church, Dover, Thu Dec 17, 6:30 PM. Free sing-along; songbooks and bells provided.</li>
+            <li><strong>Christmas Baskets Distribution</strong> — Christ Church, Exeter, Sat Dec 19, 8:00–10:00 AM.</li>
+            <li><strong>Christmas Eve services</strong> — First Congregational Church, Farmington, Thu Dec 24, 6:30 PM; Christ Church, Exeter, candlelight Thu Dec 24 (prelude 7:30 PM, service 8:00 PM); Bethany Church, Greenland, Dec 24 at 3:00, 5:00, and 8:00 PM.</li>
+          </ul>
+
+          <p class="rule-note" style="margin-top:1.5rem;">Have an event to list? Churches and group leaders can submit gatherings through GatheredNow — gatherednow.com. Listings are free, always.</p>
+        </section>
+
         <!-- ================= ISSUE #2 · FRONT PAGE ================= -->
-        <section class="panel" data-issue="2" data-section="front">
+        <section class="panel" data-issue="2" data-section="front" hidden>
           <article>
             <p class="kicker">From the publisher</p>
             <h2 class="head"><a href="articles/a-letter-from-the-publisher.html">A letter from the publisher</a></h2>
@@ -648,9 +836,10 @@
 
     <script>
       (function () {
-        var state = { issue: "2", section: "front" };
+        var state = { issue: "3", section: "front" };
         var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
         var navBtns = Array.prototype.slice.call(document.querySelectorAll(".nav-btn"));
+        var btnIssue3 = document.getElementById("btnIssue3");
         var btnIssue2 = document.getElementById("btnIssue2");
         var btnIssue1 = document.getElementById("btnIssue1");
         var backBtn = document.getElementById("backToCurrent");
@@ -673,19 +862,25 @@
           navBtns.forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-section") === state.section ? "true" : "false");
           });
+          btnIssue3.setAttribute("aria-pressed", state.issue === "3" ? "true" : "false");
           btnIssue2.setAttribute("aria-pressed", state.issue === "2" ? "true" : "false");
           btnIssue1.setAttribute("aria-pressed", state.issue === "1" ? "true" : "false");
-          prevNote.hidden = state.issue !== "1";
-          if (state.issue === "2") {
+          prevNote.hidden = state.issue === "3";
+          if (state.issue === "3") {
+            issueLabel.textContent = "Vol. I · Issue #3";
+            issueDate.textContent = "Friday, December 11, 2026";
+          } else if (state.issue === "2") {
             issueLabel.textContent = "Vol. I · Issue #2";
             issueDate.textContent = "Friday, December 4, 2026";
           } else {
             issueLabel.textContent = "Vol. I · No. 1 — Inaugural Issue";
             issueDate.textContent = "Wednesday, December 2, 2026";
           }
-          document.title = state.issue === "2"
-            ? "Gathered Weekly — Issue #2, December 4, 2026"
-            : "Gathered Weekly — Issue No. 1, December 2, 2026";
+          document.title = state.issue === "3"
+            ? "Gathered Weekly — Issue #3, December 11, 2026"
+            : state.issue === "2"
+              ? "Gathered Weekly — Issue #2, December 4, 2026"
+              : "Gathered Weekly — Issue No. 1, December 2, 2026";
           if (scrollTop) window.scrollTo(0, 0);
         }
 
@@ -699,9 +894,10 @@
         navBtns.forEach(function (b) {
           b.addEventListener("click", function () { setSection(b.getAttribute("data-section")); });
         });
+        btnIssue3.addEventListener("click", function () { setIssue("3"); });
         btnIssue2.addEventListener("click", function () { setIssue("2"); });
         btnIssue1.addEventListener("click", function () { setIssue("1"); });
-        backBtn.addEventListener("click", function () { setIssue("2"); });
+        backBtn.addEventListener("click", function () { setIssue("3"); });
         Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
           el.addEventListener("click", function () { setSection(el.getAttribute("data-goto")); });
         });
